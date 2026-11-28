@@ -1,12 +1,16 @@
 // Desenvolvedor: VORAX-CODE
 class TelaInicial {
     #canvas;
+    #largura;
+    #altura;
     #alturaPlacar;
     #aoIniciar;
     #elementoTela;
 
-    constructor(canvas, alturaPlacar, aoIniciar) {
+    constructor(canvas, largura, altura, alturaPlacar, aoIniciar) {
         this.#canvas = canvas;
+        this.#largura = largura;
+        this.#altura = altura;
         this.#alturaPlacar = alturaPlacar;
         this.#aoIniciar = aoIniciar;
         this.#elementoTela = null;
@@ -25,7 +29,7 @@ class TelaInicial {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: "16px",
+            gap: "12px",
             zIndex: "10",
             fontFamily: "Arial, Helvetica, sans-serif",
             boxSizing: "border-box",
@@ -34,7 +38,7 @@ class TelaInicial {
 
         const figuraCobra = document.createElement("div");
         figuraCobra.innerHTML = `
-            <svg width="130" height="130" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <svg width="120" height="120" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                 <path d="M55 155 C30 155, 25 125, 65 120 L135 115 C165 112, 165 142, 130 145 L75 150 C50 152, 55 175, 95 175 L145 172"
                       fill="none" stroke="#3b9e14" stroke-width="26" stroke-linecap="round"/>
                 <path d="M55 155 C30 155, 25 125, 65 120 L135 115 C165 112, 165 142, 130 145 L75 150 C50 152, 55 175, 95 175 L145 172"
@@ -57,7 +61,7 @@ class TelaInicial {
         titulo.innerHTML = "Jogo da<br>Cobra";
         Object.assign(titulo.style, {
             color: "#ffffff",
-            fontSize: "34px",
+            fontSize: "32px",
             lineHeight: "1.05",
             fontWeight: "900",
             textAlign: "center",
@@ -72,8 +76,8 @@ class TelaInicial {
             color: "#225c14",
             border: "2px solid #d8f3dc",
             borderRadius: "25px",
-            padding: "8px 44px",
-            fontSize: "19px",
+            padding: "8px 42px",
+            fontSize: "18px",
             fontWeight: "bold",
             cursor: "pointer",
             boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
@@ -103,8 +107,8 @@ class TelaInicial {
         Object.assign(this.#elementoTela.style, {
             left: `${retangulo.left + window.scrollX}px`,
             top: `${retangulo.top + window.scrollY + this.#alturaPlacar}px`,
-            width: `${this.#canvas.width}px`,
-            height: `${this.#canvas.height - this.#alturaPlacar}px`
+            width: `${this.#largura}px`,
+            height: `${this.#altura}px`
         });
     }
 
