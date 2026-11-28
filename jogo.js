@@ -5,9 +5,7 @@ class Jogo {
     #cobra;
     #maca;
     #trilha;
-    #telaInicial;
     #emExecucao;
-    #naTelaInicial;
 
     constructor() {
         this.#tela = tela;
@@ -16,21 +14,6 @@ class Jogo {
         this.#maca = new Maca();
         this.#trilha = new TrilhaSonora();
         this.#emExecucao = false;
-        this.#naTelaInicial = true;
-
-        // Desenha o cenário verde e a barra azul do placar logo ao carregar
-        this.#tela.desenhar();
-        this.#placar.desenhar(this.#cobra.vida);
-
-        const elementoCanvas = typeof canvas !== "undefined" ? canvas : document.querySelector("canvas");
-        const alturaPlacar = this.#placar.altura || this.#placar.height || this.#placar.alto || 60;
-
-        // Exibe a tela inicial sobre a área verde abaixo do placar
-        this.#telaInicial = new TelaInicial(elementoCanvas, alturaPlacar, () => {
-            this.#naTelaInicial = false;
-            this.iniciar();
-        });
-
         this.#configurarControles();
     }
 
@@ -77,14 +60,6 @@ class Jogo {
         document.addEventListener("keydown", (evento) => {
             const tecla = evento.key.toLowerCase();
 
-            // Permite iniciar o jogo apertando Enter na tela inicial
-            if (this.#naTelaInicial) {
-                if (tecla === "enter") {
-                    this.#telaInicial.iniciarJogo();
-                }
-                return;
-            }
-
             // Suporte ao teclado numérico (6, 2, 8, 4), Setas Direcionais e WASD
             if (tecla === "6" || tecla === "arrowright" || tecla === "d") {
                 this.#cobra.direcao = "direita";
@@ -108,3 +83,4 @@ class Jogo {
 }
 
 const jogo = new Jogo();
+jogo.iniciar();
