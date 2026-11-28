@@ -28,12 +28,20 @@ class Jogo {
                 ? canvas
                 : document.querySelector("canvas");
 
-        const alturaPlacar = this.#placar.altura || this.#tela.y || 60;
+        const alturaPlacar = this.#placar.altura || this.#placar.height || this.#tela.y || 60;
+        const larguraCampo = this.#tela.largura || this.#tela.width || this.#placar.largura || 800;
+        const alturaCampo = this.#tela.altura || this.#tela.height || 400;
 
-        this.#telaInicial = new TelaInicial(elementoCanvas, alturaPlacar, () => {
-            this.#naTelaInicial = false;
-            this.iniciar();
-        });
+        this.#telaInicial = new TelaInicial(
+            elementoCanvas,
+            larguraCampo,
+            alturaCampo,
+            alturaPlacar,
+            () => {
+                this.#naTelaInicial = false;
+                this.iniciar();
+            }
+        );
 
         this.#configurarControles();
     }
